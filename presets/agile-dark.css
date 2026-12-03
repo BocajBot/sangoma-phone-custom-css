@@ -47,6 +47,9 @@
 
 /* 01 / Foundation ---------------------------------------------------------- */
 html, body, #root { background: var(--ag-page) !important; color: var(--ag-text); }
+/* The floating call pane's window is transparent: keep its page see-through,
+   or the theme's page color fills the corners around the rounded call rows. */
+html:has(.callPane), html:has(.callPane) body, html:has(.callPane) #root { background: transparent !important; }
 body, .appWrapper, .preferences, .login, .mfa_wrapper {
   font-family: var(--ag-font) !important;
   -webkit-font-smoothing: antialiased;
@@ -314,6 +317,9 @@ body, .appWrapper, .preferences, .login, .mfa_wrapper {
 .calls .transferMode { background: #874511 !important; color: #fff !important; }
 .appWrapper .contentContainer .app .transferMode .number { color: #ffd0a4 !important; }
 .callPane .floatingCallRow.isOnHold { border-color: #e2b365 !important; }
+/* The app sizes a floating row to fill its 320x74 window exactly (300x54 + 10px
+   padding); count the theme's 1px border inside that box, or the window clips it. */
+.callPane .floatingCallRow { box-sizing: border-box !important; width: 100% !important; height: 74px !important; }
 .parkedCalls, .parkedCalls .call, .calls .callList { color: var(--ag-text); }
 
 /* 07 / Directory, recent calls, conversation index ------------------------ */
