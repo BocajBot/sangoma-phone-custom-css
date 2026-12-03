@@ -15,6 +15,7 @@
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
   .bar .sep { width: 1px; align-self: stretch; margin: 0 4px; background: var(--line); }
   .bar.share { background: #f6f8fa; }
+  .bar.visual { background: #fdf6ec; }
   .bar .label { margin-right: 2px; color: var(--muted); font-weight: 600; }
   .bar select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); }
   button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); cursor: pointer; }
@@ -39,7 +40,7 @@
   <button class="primary" id="save" title="Save and apply (Ctrl+S)">Save</button>
   <button id="revert" title="Discard unsaved changes">Revert</button>
   <button id="load" title="Load a .css file into the editor (you can also drop one here)">Load file…</button>
-  <button id="reset" class="danger" title="Remove your custom CSS and go back to the app's default look (your CSS is kept as custom.css.bak)">Reset to default</button>
+  <button id="reset" class="danger" title="Remove your custom CSS and visual changes and go back to the app's default look (kept as custom.css.bak and custom-design.json.bak)">Reset to default</button>
   <label class="toggle" title="Apply changes to the app as you type"><input type="checkbox" id="live" checked> Live preview</label>
 </div>
 <div class="bar share">
@@ -59,6 +60,12 @@
   <span class="label">Your CSS</span>
   <button id="my-copy" title="Copy the editor contents to the clipboard">Copy</button>
   <button id="my-save" title="Save the editor contents as a .css file">Download…</button>
+</div>
+<div class="bar visual">
+  <span class="label" title="Point at parts of the app to move, size, recolour, hide or replace them, and add your own">Visual editor</span>
+  <button id="visual" title="Edit the app's main window by pointing at it (this page steps aside)">Open visual editor</button>
+  <span id="vis-info" class="label"></span>
+  <button id="vis-clear" class="danger" title="Remove all changes made with the visual editor (kept as custom-design.json.bak)">Clear visual changes</button>
 </div>
 <main id="drop">
   <textarea id="css" spellcheck="false" autocomplete="off"
@@ -83,6 +90,10 @@
     reset: () => call('reset'),
     setDirty: value => call('dirty', !!value).catch(() => {}),
     onReset: fn => window.plugin.on('reset', fn),
+    designState: () => call('design-state'),
+    visual: () => call('visual'),
+    clearDesign: () => call('clear-design'),
+    onDesign: fn => window.plugin.on('design', fn),
   };
   const $ = id => document.getElementById(id);
   const ta = $('css');
@@ -163,7 +174,7 @@
   $('my-save').onclick = () => run(() => customCss.saveFile(ta.value, 'sangoma-phone-custom.css'), file => file ? `Saved to ${file}` : '');
 
   $('reset').onclick = () => {
-    if (confirm("Remove your custom CSS and go back to the app's default look?\nYour current CSS is kept as custom.css.bak.")) run(() => customCss.reset());
+    if (confirm("Remove your custom CSS and visual changes and go back to the app's default look?\nThey are kept as custom.css.bak and custom-design.json.bak.")) run(() => customCss.reset());
   };
   // Resets can also come from the tray menu or the command line.
   customCss.onReset(backup => {
@@ -172,6 +183,19 @@
     refresh();
     say(backup ? `Back to the default look. Your previous CSS was kept as ${backup}` : 'Back to the default look', 'ok');
   });
+
+  // The visual editor's changes live in their own file; this page only opens it and shows the count.
+  const showDesign = s => {
+    $('vis-info').textContent = s.designing ? 'open in the main window' : s.count ? `${s.count} change${s.count === 1 ? '' : 's'}` : 'no changes yet';
+    $('vis-clear').disabled = !s.count;
+  };
+  customCss.designState().then(showDesign).catch(() => {});
+  customCss.onDesign(showDesign);
+  $('visual').onclick = () => run(() => customCss.visual());
+  $('vis-clear').onclick = () => {
+    if (confirm('Remove all changes made with the visual editor?\nThey are kept as custom-design.json.bak.'))
+      run(() => customCss.clearDesign(), b => b ? `Visual changes removed (kept as ${b})` : 'No visual changes to remove');
+  };
 
   const drop = $('drop');
   ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('drop'); }));
