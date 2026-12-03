@@ -1,0 +1,83 @@
+/*
+ * Sangoma Phone: custom CSS template
+ * ==================================
+ * Your CSS is applied on top of the app's own styles in each of its windows (window frame and
+ * title bar, main window, call pane, queue summary). Web pages shown inside the app (single
+ * sign-on, meetings) are left alone. Edit it in the app with Custom CSS in the navigation bar or
+ * ☰ → Plugins → Custom CSS… (it previews live; Save keeps it), or load a .css file there.
+ * Everything below is commented out: uncomment what you want. It is stored in
+ * ~/.config/Sangoma Phone/custom.css and applied at every start.
+ *
+ * Something went wrong? Go back to the default look with the tray icon → Plugins → Reset look to
+ * default, the editor's Reset to default button, or by running: sangoma-phone --reset-custom-css
+ * (also works while the app is running). Your CSS is kept as custom.css.bak.
+ *
+ * Ready-made themes: in the editor, Theme → choose one → Use (previewed live; Save keeps it).
+ *
+ * Finding what to change: in the editor, App's default CSS → Download… saves the styles the app
+ * ships with. Search that file for the part you want to restyle, then put only your changed rule
+ * here. The app's class names (.windows-titlebar, .form-input, .preferences-section-title, ...)
+ * and its [data-testid="..."] attributes can both be used as selectors. If a rule has no effect,
+ * add !important.
+ *
+ * Be careful with z-index, position and overflow: the app relies on its own layering. The one
+ * that bites most: an open dropdown is closed by an invisible full-window layer
+ * (.selectBox .closeDrawer, z-index 99). Its list (.selectBox .drawer, z-index 999) must stay
+ * above that layer, or clicking an option only closes the list.
+ *
+ * The default look, for reference:
+ *   font       'Open Sans', sans-serif (icons: 'zulu-icons'; title bar: "Segoe UI", Arial)
+ *   title bar  #002343
+ *   colours used most: dark navy #001221, blue #244c91, light blue #158fcf, green #099f24,
+ *   red #c70816, text greys #525f6a #33414d #4c5863 #7f888f, borders #e5e6e8 #d6dce1, white #ffffff
+ */
+
+/* ---- Font --------------------------------------------------------------------------------- */
+/*
+body, button, input, textarea, select {
+  font-family: 'Noto Sans', 'Open Sans', sans-serif !important;
+}
+*/
+
+/* ---- Make everything bigger or smaller ------------------------------------------------------- */
+/*
+html { zoom: 1.1; }
+*/
+
+/* ---- Title bar ---------------------------------------------------------------------------- */
+/*
+.windows-titlebar-container, .windows-titlebar { background: #244c91 !important; }
+.windows-titlebar-text { color: #fff !important; }
+.windows-titlebar-menu-icon:hover, .windows-titlebar-button:hover { background: rgba(255, 255, 255, .2) !important; }
+#close-button:hover { background: #c70816 !important; }
+*/
+
+/* ---- Incoming call buttons --------------------------------------------------------------------- */
+/*
+[data-testid="callAction-answer"] { background: #0a7d1d !important; transform: scale(1.1); }
+[data-testid="callAction-ignore"] { background: #a30612 !important; }
+*/
+
+/* ---- Highlight missed calls and waiting queue calls ----------------------------------------- */
+/*
+[data-testid="missed"] { color: #c70816 !important; font-weight: 700 !important; }
+[data-testid="calls-waiting"], [data-testid="waiting-count"] { color: #c70816 !important; }
+*/
+
+/* ---- Contacts list: tighter rows ------------------------------------------------------------- */
+/*
+[data-testid^="contactrow-"] { padding-top: 2px !important; padding-bottom: 2px !important; }
+*/
+
+/* ---- Text selection and scrollbars ----------------------------------------------------------- */
+/*
+::selection { background: #158fcf; color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #7f888f; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+*/
+
+/* ---- Quick dark mode (experimental): inverts the colours, keeps photos and video natural ---- */
+/*
+html { filter: invert(0.92) hue-rotate(180deg); background: #fff; }
+img, video, canvas, [style*="background-image"] { filter: invert(1) hue-rotate(180deg); }
+*/

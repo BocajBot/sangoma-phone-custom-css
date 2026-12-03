@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Custom CSS – Sangoma Phone</title>
+<style>
+  :root { --navy: #001221; --blue: #244c91; --line: #d6dce1; --text: #33414d; --muted: #7f888f; --ok: #099f24; --err: #c70816; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font: 13px/1.4 'Open Sans', system-ui, sans-serif; color: var(--text); background: #fff; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; background: var(--navy); color: #fff; }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  header small { color: #aab4bd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .bar .sep { width: 1px; align-self: stretch; margin: 0 4px; background: var(--line); }
+  .bar.share { background: #f6f8fa; }
+  .bar .label { margin-right: 2px; color: var(--muted); font-weight: 600; }
+  .bar select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); }
+  button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+  button.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+  button.primary:hover:not(:disabled) { color: #fff; filter: brightness(1.15); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.danger:hover:not(:disabled) { border-color: var(--err); color: var(--err); }
+  label.toggle { display: flex; align-items: center; gap: 5px; margin-left: auto; color: var(--muted); cursor: pointer; }
+  main { display: flex; flex: 1; min-height: 0; }
+  textarea { flex: 1; margin: 0; padding: 12px 14px; border: 0; outline: none; resize: none; tab-size: 2;
+    font: 13px/1.5 ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace; color: #1c2730; background: #fff; }
+  main.drop textarea { background: #eef5fc; }
+  footer { min-height: 30px; padding: 6px 14px; border-top: 1px solid var(--line); color: var(--muted); }
+  footer.ok { color: var(--ok); }
+  footer.err { color: var(--err); }
+</style>
+</head>
+<body>
+<header><h1>Custom CSS</h1><small id="file"></small></header>
+<div class="bar">
+  <button class="primary" id="save" title="Save and apply (Ctrl+S)">Save</button>
+  <button id="revert" title="Discard unsaved changes">Revert</button>
+  <button id="load" title="Load a .css file into the editor (you can also drop one here)">Load file…</button>
+  <button id="reset" class="danger" title="Remove your custom CSS and go back to the app's default look (your CSS is kept as custom.css.bak)">Reset to default</button>
+  <label class="toggle" title="Apply changes to the app as you type"><input type="checkbox" id="live" checked> Live preview</label>
+</div>
+<div class="bar share">
+  <span class="label" title="The styles the app ships with, read from its open windows. Use it to look up what to change.">App's default CSS</span>
+  <button id="def-copy" title="Copy the app's own default CSS to the clipboard">Copy</button>
+  <button id="def-save" title="Save the app's own default CSS as a .css file">Download…</button>
+  <span class="sep"></span>
+  <span class="label" title="Complete themes that come with this build">Theme</span>
+  <select id="preset-pick" title="Pick a ready-made theme"><option value="">Choose…</option></select>
+  <button id="preset-use" title="Put the chosen theme in the editor (previewed live; Save keeps it)">Use</button>
+  <span class="sep"></span>
+  <span class="label" title="A short, commented starting point with examples">Template</span>
+  <button id="tpl-insert" title="Replace the editor contents with the template">Insert</button>
+  <button id="tpl-copy" title="Copy the template to the clipboard">Copy</button>
+  <button id="tpl-save" title="Save the template as a .css file">Download…</button>
+  <span class="sep"></span>
+  <span class="label">Your CSS</span>
+  <button id="my-copy" title="Copy the editor contents to the clipboard">Copy</button>
+  <button id="my-save" title="Save the editor contents as a .css file">Download…</button>
+</div>
+<main id="drop">
+  <textarea id="css" spellcheck="false" autocomplete="off"
+    placeholder="/* Your CSS goes here. Changes preview live in the app; Save keeps them. You can also drop a .css file here.&#10;   Template → Insert gives you commented examples to start from.&#10;   App's default CSS → Download… gives you the app's own styles, to look up what to change. */"></textarea>
+</main>
+<footer id="status"></footer>
+<script>
+  // The plugin's side (main.js), through the bridge the app gives plugin pages.
+  const call = (name, ...args) => window.plugin.invoke(name, ...args);
+  const customCss = {
+    state: () => call('state'),
+    template: () => call('template'),
+    presets: () => call('presets'),
+    preset: id => call('preset', id),
+    defaultCss: () => call('default-css'),
+    preview: css => call('preview', css),
+    save: css => call('save', css),
+    revert: () => call('revert'),
+    openFile: () => call('open-file'),
+    saveFile: (text, name) => call('save-file', text, name),
+    copy: text => call('copy', text),
+    reset: () => call('reset'),
+    setDirty: value => call('dirty', !!value).catch(() => {}),
+    onReset: fn => window.plugin.on('reset', fn),
+  };
+  const $ = id => document.getElementById(id);
+  const ta = $('css');
+  let saved = '';
+  let timer = null;
+
+  const say = (msg, kind = '') => { $('status').textContent = msg || ''; $('status').className = kind; };
+  const dirty = () => ta.value !== saved;
+  let toldDirty = false;
+  const refresh = () => {
+    $('save').disabled = $('revert').disabled = !dirty();
+    document.title = (dirty() ? '• ' : '') + 'Custom CSS – Sangoma Phone';
+    if (dirty() !== toldDirty) { toldDirty = dirty(); customCss.setDirty(toldDirty); } // it asks before closing
+  };
+  const preview = () => { if ($('live').checked) customCss.preview(ta.value); };
+  const changed = () => { refresh(); clearTimeout(timer); timer = setTimeout(preview, 250); };
+  const setText = (text, msg) => { ta.value = text; changed(); say(msg); ta.focus(); };
+  async function run(fn, done) {
+    try {
+      const result = await fn();
+      if (done) say(typeof done === 'function' ? done(result) : done, 'ok');
+    } catch (e) { say(String((e && e.message) || e).replace(/^Error invoking remote method '[^']+': (Error: )?/, ''), 'err'); }
+  }
+
+  ta.addEventListener('input', changed);
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      e.preventDefault();
+      ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
+      changed();
+    } else if (e.key.toLowerCase() === 's' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      if (dirty()) $('save').click();
+    }
+  });
+  $('live').addEventListener('change', () => {
+    if ($('live').checked) { preview(); say('Live preview on'); }
+    else customCss.revert().then(() => say('Live preview off: the app shows your saved CSS'));
+  });
+
+  $('save').onclick = () => run(async () => {
+    const file = await customCss.save(ta.value);
+    saved = ta.value;
+    refresh();
+    return file;
+  }, file => `Saved to ${file} and applied to all windows`);
+  $('revert').onclick = () => run(async () => {
+    saved = await customCss.revert();
+    ta.value = saved;
+    refresh();
+  }, 'Reverted to your saved CSS');
+  $('load').onclick = () => run(async () => {
+    const text = await customCss.openFile();
+    if (text !== null) setText(text, 'File loaded and previewing. Save to keep it.');
+  });
+
+  $('tpl-insert').onclick = () => run(async () => {
+    if (ta.value.trim() && !confirm('Replace the editor contents with the template?')) return;
+    setText(await customCss.template(), 'Template inserted: uncomment what you want, then Save.');
+  });
+  customCss.presets().then(list => {
+    for (const p of list) $('preset-pick').append(Object.assign(document.createElement('option'), { value: p.id, textContent: p.name }));
+  }).catch(() => {});
+  $('preset-use').onclick = () => run(async () => {
+    const id = $('preset-pick').value;
+    if (!id) throw new Error('Choose a theme first');
+    if (ta.value.trim() && !confirm('Replace the editor contents with this theme?')) return;
+    setText(await customCss.preset(id), 'Theme loaded and previewed. Save keeps it; Revert goes back.');
+  });
+  $('tpl-copy').onclick = () => run(async () => customCss.copy(await customCss.template()), 'Template copied to the clipboard');
+  $('tpl-save').onclick = () => run(async () => customCss.saveFile(await customCss.template(), 'sangoma-phone-template.css'),
+    file => file ? `Template saved to ${file}` : '');
+  const defaultCss = () => { say("Reading the app's default CSS…"); return customCss.defaultCss(); };
+  $('def-copy').onclick = () => run(async () => customCss.copy(await defaultCss()), "The app's default CSS copied to the clipboard");
+  $('def-save').onclick = () => run(async () => customCss.saveFile(await defaultCss(), 'sangoma-phone-default.css'),
+    file => file ? `The app's default CSS saved to ${file}` : '');
+  $('my-copy').onclick = () => run(() => customCss.copy(ta.value), 'Your CSS copied to the clipboard');
+  $('my-save').onclick = () => run(() => customCss.saveFile(ta.value, 'sangoma-phone-custom.css'), file => file ? `Saved to ${file}` : '');
+
+  $('reset').onclick = () => {
+    if (confirm("Remove your custom CSS and go back to the app's default look?\nYour current CSS is kept as custom.css.bak.")) run(() => customCss.reset());
+  };
+  // Resets can also come from the tray menu or the command line.
+  customCss.onReset(backup => {
+    saved = '';
+    ta.value = '';
+    refresh();
+    say(backup ? `Back to the default look. Your previous CSS was kept as ${backup}` : 'Back to the default look', 'ok');
+  });
+
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('drop'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('drop')));
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (!f) return;
+    if (f.size > 2 * 1024 * 1024) return say('That file is too large to be a stylesheet (over 2 MB).', 'err');
+    f.text().then(text => setText(text, `Loaded ${f.name} and previewing. Save to keep it.`));
+  });
+  // A file dropped anywhere else must not replace this page.
+  ['dragover', 'drop'].forEach(t => window.addEventListener(t, e => e.preventDefault()));
+
+  customCss.state().then(s => {
+    saved = s.css;
+    ta.value = s.css;
+    $('file').textContent = s.file;
+    refresh();
+    say(s.skipped ? 'Started with --no-custom-css: your saved CSS is not applied this session (Save applies it again).'
+      : s.css ? 'Editing your saved CSS' : 'No custom CSS yet. Template → Insert gives you a commented starting point.');
+    ta.focus();
+  });
+</script>
+</body>
+</html>

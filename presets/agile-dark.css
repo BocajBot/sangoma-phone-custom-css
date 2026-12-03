@@ -1,0 +1,1369 @@
+/* ============================================================================
+   AGILE INFORMATION SERVICES / SANGOMA PHONE
+   Agile dark desktop UI — Custom CSS override for Sangoma Phone 4.2.0
+   Preset: Agile (dark)
+   Based on the real selectors in sangoma-phone-default.css (2026-11-23).
+
+   INSTALL: Paste ONLY this stylesheet into Sangoma Phone > Custom CSS.
+   Do NOT paste the 17k-line reference/default stylesheet.
+
+   Scope: phone shell, titlebar, tabs, dialer, active calls, chat, contacts,
+   search, queues, voicemail, preferences, auth, dialogs, and floating calls.
+   All icon glyphs, call-state behaviors, fixed panel widths, window drag
+   regions, and disabled-control semantics are intentionally left intact.
+   This theme is an AgileIS-inspired adaptation, not an official brand kit.
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+  --ag-navy:       #142a40;
+  --ag-navy-deep:  #091522;
+  --ag-navy-mid:   #1d3a51;
+  --ag-blue:       #7dc8f1;
+  --ag-blue-hi:    #a6defa;
+  --ag-cyan:       #62cddd;
+  --ag-cyan-soft:  #1a394c;
+  --ag-accent:     #73dfeb;
+  --ag-surface:    #172839;
+  --ag-page:       #111e2c;
+  --ag-muted-bg:   #1d3245;
+  --ag-border:     #365269;
+  --ag-text:       #e7f0f7;
+  --ag-muted:      #adc3d4;
+  --ag-green:      #8ee3b1;
+  --ag-green-hi:   #64d79c;
+  --ag-red:        #ff91a2;
+  --ag-orange:     #ffc278;
+  --ag-shadow:     0 6px 24px rgba(0, 0, 0, .34);
+  --ag-ring:       0 0 0 3px rgba(98, 205, 221, .28);
+  --ag-blue-action: #1c608c;
+  --ag-blue-hover:  #2576a4;
+  --ag-green-action: #16714d;
+  --ag-green-hover:  #0f6544;
+  --ag-red-action:   #a82d48;
+  --ag-radius:     12px;
+  --ag-font:       "Segoe UI", Inter, "Open Sans", Arial, sans-serif;
+}
+
+/* 01 / Foundation ---------------------------------------------------------- */
+html, body, #root { background: var(--ag-page) !important; color: var(--ag-text); }
+body, .appWrapper, .preferences, .login, .mfa_wrapper {
+  font-family: var(--ag-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+.appWrapper .contentContainer {
+  background: var(--ag-page) !important;
+  color: var(--ag-text);
+  font-family: var(--ag-font) !important;
+}
+::selection { background: rgba(44, 182, 202, .28); color: var(--ag-text); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #52738b !important; border: 2px solid transparent; background-clip: padding-box; border-radius: 8px !important; }
+::-webkit-scrollbar-thumb:hover { background: #7297b0 !important; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent !important; }
+
+/* 02 / Application title bar (keep native drag controls functional) -------- */
+.windows-titlebar-container,
+.windows-titlebar {
+  background: var(--ag-navy-deep) !important;
+}
+.windows-titlebar-container { border-bottom: 1px solid rgba(55, 195, 206, .28); }
+/* Use the symbol and main wordmark from Agile's embedded site logo. */
+.windows-titlebar { position: relative; }
+.windows-titlebar-menu-icon svg { transform: translateY(2px); }
+.windows-titlebar-text {
+  --agile-title-logo: url("data:image/png;base64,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");
+  min-width: 0;
+  margin-top: 0 !important;
+  color: transparent !important;
+}
+.windows-titlebar-text::before,
+.windows-titlebar-text::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: #fff;
+}
+.windows-titlebar-text::before {
+  inset-inline-start: calc(50% - 43px);
+  width: 21px;
+  height: 22px;
+  -webkit-mask: var(--agile-title-logo) left center / 81px 22px no-repeat;
+}
+.windows-titlebar-text::after {
+  inset-inline-start: calc(50% - 16px);
+  width: 59px;
+  height: 17px;
+  -webkit-mask: var(--agile-title-logo) right top / 81px 22px no-repeat;
+}
+.windows-titlebar-button:hover,
+.windows-titlebar-menu-icon:hover { background: rgba(255, 255, 255, .12) !important; }
+.windows-titlebar-button:last-child:hover { background: var(--ag-red-action) !important; }
+
+/* 03 / Global navigation and branding ------------------------------------- */
+.topNav {
+  background: linear-gradient(100deg, var(--ag-navy) 0%, #18445e 70%, #1a5267 100%) !important;
+  border-bottom: 2px solid var(--ag-accent);
+  box-shadow: 0 2px 12px rgba(8, 31, 53, .13);
+  color: white !important;
+}
+.topNav .tabs .sangoma-phone-logo { display: none !important; }
+.topNav .topNavButton {
+  color: #e4f1f8 !important;
+  font: 700 11px/18px var(--ag-font) !important;
+  letter-spacing: .07em;
+  border-radius: 8px !important;
+  transition: background .16s ease, color .16s ease;
+}
+.topNav .topNavButton.active,
+.topNav .topNavButton:hover {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  box-shadow: inset 0 -2px 0 var(--ag-accent);
+}
+.topNav .topNavButton .notification.active,
+.sidebar .navButton .icon .notification.active,
+.tab .notification .inner { border-color: var(--ag-cyan) !important; }
+.topNav .expandToggle { background: rgba(0, 0, 0, .20) !important; border-radius: 7px !important; }
+.topNav .expandToggle:hover { background: rgba(0, 0, 0, .33) !important; }
+.topNav .userInfo .dropdownContainer {
+  background: rgba(4, 28, 48, .30) !important;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 9px !important;
+}
+.topNav .userInfo .dropdownContainer:hover { background: rgba(4, 28, 48, .52) !important; }
+.topNav .userInfo .info { color: #fff !important; font-family: var(--ag-font) !important; }
+.topNav .userInfo .status-dropdown .body {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius) !important;
+  box-shadow: var(--ag-shadow) !important;
+  overflow: hidden;
+}
+.topNav .userInfo .status-dropdown .row:hover,
+.topNav .userInfo .status-dropdown .row.selected {
+  background: var(--ag-cyan-soft) !important;
+}
+
+/* 04 / Left navigation rail and primary phone column ---------------------- */
+.sidebar {
+  background: var(--ag-navy-deep) !important;
+  border-right: 1px solid #193d5a !important;
+}
+.sidebar .navButton .icon {
+  color: #aac6da !important;
+  border-radius: 11px !important;
+  transition: background .16s ease, color .16s ease !important;
+}
+.sidebar .navButton:hover .icon { background: rgba(55, 195, 206, .14) !important; color: #fff !important; }
+.sidebar .navButton .icon.active {
+  background: linear-gradient(150deg, var(--ag-blue-hover), #0b5e92) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .22);
+}
+.sidebar .navButton .label { color: #a8bed0 !important; font-family: var(--ag-font) !important; }
+.sidebar .navButton .label.active,
+.sidebar .navButton:hover .label { color: #fff !important; }
+.sidebar .expandToggle { background: #21425d !important; border-radius: 8px !important; }
+.sidebar .expandToggle:hover:not(.toggleDisabled) { background: var(--ag-blue-action) !important; }
+
+.appWrapper .contentContainer .app {
+  background: var(--ag-page) !important;
+  color: var(--ag-text) !important;
+  border-right: 1px solid var(--ag-border) !important;
+}
+.appWrapper .contentContainer .app > .header {
+  background: linear-gradient(180deg, var(--ag-surface) 0%, #132436 100%) !important;
+  border-bottom: 1px solid var(--ag-border);
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs {
+  background: var(--ag-navy) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.tab {
+  background: transparent !important;
+  border-radius: 10px !important;
+  transition: background .16s ease, box-shadow .16s ease;
+}
+.tab::after { color: #b5d1e0 !important; }
+.tab:not(.disabled):hover,
+.tab:not(.disabled).selected {
+  background: rgba(55, 195, 206, .20) !important;
+  box-shadow: inset 0 -2px 0 var(--ag-accent);
+}
+.tab:not(.disabled):hover::after,
+.tab:not(.disabled).selected::after { color: #ffffff !important; }
+.tab.disabled { opacity: .48; }
+.appWrapper .contentContainer .app .tabHeaderContainer .title {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  border-bottom: 1px solid var(--ag-border);
+  font: 700 16px/1.4 var(--ag-font) !important;
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .title .newChatButton,
+.appWrapper .contentContainer .app .tabHeaderContainer .title .closeButton { color: var(--ag-blue) !important; }
+.appWrapper .contentContainer .app .content,
+.content.keypad, .callLog, .voicemail,
+.chat .chatsContainer, .newChat { background: var(--ag-page) !important; }
+.appWrapper .contentContainer .app .updateBanner { background: var(--ag-navy-mid) !important; }
+
+/* 05 / Dialer — tactile keys and a clearly distinct call action ----------- */
+.dialer .dialArea .flexContainer {
+  border-bottom: 2px solid var(--ag-border) !important;
+}
+.dialer .dialArea .flexContainer:focus-within { border-color: var(--ag-cyan) !important; }
+.dialer .dialArea .flexContainer .dialing {
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font) !important;
+  font-weight: 650 !important;
+  letter-spacing: .045em;
+}
+.dialer .keypad .row .dialKey {
+  background: var(--ag-surface) !important;
+  color: var(--ag-blue) !important;
+  border: 1px solid var(--ag-border);
+  border-radius: 16px !important;
+  box-shadow: 0 2px 4px rgba(17, 52, 78, .035);
+  transition: background .12s ease, border-color .12s ease, transform .12s ease;
+}
+.dialer .keypad .row .dialKey:hover {
+  background: #203e52 !important;
+  border-color: var(--ag-cyan) !important;
+  transform: translateY(-1px);
+}
+.dialer .keypad .row .dialKey:active { background: #2b5268 !important; transform: translateY(0); }
+.dialer .keypad .row .dialKey .number {
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font) !important;
+  font-weight: 650 !important;
+}
+.dialer .keypad .row .dialKey .letters { color: var(--ag-muted) !important; letter-spacing: .11em; }
+.dialer .dialArea .deleteContainer .delete::after { color: var(--ag-muted) !important; }
+.dialer .keypad .dialContainer .dialButton:not(.transfer):not(.disabled) {
+  background: var(--ag-green-action) !important;
+  border-color: var(--ag-green-action) !important;
+  box-shadow: 0 5px 16px rgba(21, 158, 104, .24);
+}
+.dialer .keypad .dialContainer .dialButton:not(.transfer):not(.disabled):hover {
+  background: var(--ag-green-hover) !important;
+}
+.dialer .keypad .dialContainer .dialButton.transfer:not(.disabled) {
+  background: var(--ag-blue-action) !important;
+  border-color: var(--ag-blue-action) !important;
+}
+.dialer .keypad .dialContainer .dialButton.disabled {
+  background: #3e5365 !important;
+  border-color: #3e5365 !important;
+  box-shadow: none !important;
+}
+
+/* 06 / Active, incoming, parked calls and in-call actions ----------------- */
+.calls { background: #142537 !important; border-bottom: 1px solid var(--ag-border); }
+.calls .noCalls { color: var(--ag-muted) !important; }
+.CallRow, .callRow.isFocused, .incomingCallRow, .meetRow,
+.callPane .floatingCallRow {
+  background: linear-gradient(140deg, #0e2b47, #164c6b) !important;
+  color: #fff !important;
+  border: 1px solid rgba(71, 190, 210, .30) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow: 0 5px 13px rgba(10, 40, 64, .14);
+}
+.CallRow .info, .callRow.isFocused .info,
+.incomingCallRow .info, .meetRow .info,
+.callPane .floatingCallRow .info { color: #fff !important; }
+.CallRow .actions .callAction .button,
+.callRow.isFocused .actions .callAction .button,
+.incomingCallRow .actions .callAction .button,
+.callPane .floatingCallRow .actions .callAction .button {
+  border-radius: 12px !important;
+}
+.CallRow .actions .callAction .button:hover,
+.callRow.isFocused .actions .callAction .button:hover,
+.callPane .floatingCallRow .actions .callAction .button:hover {
+  background: rgba(255,255,255,.15) !important;
+}
+.CallRow .actions .callAction .button.end,
+.CallRow .actions .callAction.button.end,
+.callRow.isFocused .actions .callAction .button.end,
+.callRow.isFocused .actions .callAction.button.end,
+.incomingCallRow .actions .callAction .button.ignore,
+.callPane .floatingCallRow .actions .callAction .button.end,
+.chatPanel .header .contactActions .chatHeaderIconContainer[title="End Call"] {
+  background: var(--ag-red-action) !important;
+  color: #fff !important;
+  border-color: var(--ag-red-action) !important;
+}
+.CallRow .actions .callAction .button.answer,
+.callRow.isFocused .actions .callAction .button.answer,
+.incomingCallRow .actions .callAction .button.answer {
+  background: #16382e !important;
+  color: var(--ag-green) !important;
+}
+.CallRow .actions .callAction .button.resume,
+.callRow.isFocused .actions .callAction .button.resume,
+.CallRow .actions .callAction .button.cancel,
+.callRow.isFocused .actions .callAction .button.cancel {
+  background: #193849 !important;
+  color: var(--ag-blue) !important;
+}
+.CallRow .actions .callAction.disabled .button,
+.callRow.isFocused .actions .callAction.disabled .button { opacity: .55; }
+.calls .transferMode { background: #874511 !important; color: #fff !important; }
+.appWrapper .contentContainer .app .transferMode .number { color: #ffd0a4 !important; }
+.callPane .floatingCallRow.isOnHold { border-color: #e2b365 !important; }
+.parkedCalls, .parkedCalls .call, .calls .callList { color: var(--ag-text); }
+
+/* 07 / Directory, recent calls, conversation index ------------------------ */
+.ChatRow, .chat .chatsContainer .chatRow, .ContactRow .contact,
+.contact-row, .callActivity, .entryRow {
+  border-bottom: 1px solid var(--ag-border);
+  transition: background .15s ease;
+}
+.ChatRow:hover:not(.selected), .chat .chatsContainer .chatRow:hover:not(.selected),
+.ContactRow .contact:hover, .contact-row:hover,
+.callActivity:hover, .entryRow:hover,
+.voicemail .vmRow:hover { background: #1b394b !important; }
+.ChatRow.selected, .ChatRow.highlighted,
+.chat .chatsContainer .chatRow.selected,
+.chat .chatsContainer .chatRow.highlighted,
+.voicemail .entryRow.active, .voicemail .audioRow.active {
+  background: #224354 !important;
+  box-shadow: inset 3px 0 0 var(--ag-blue-hi);
+}
+.ChatRow .mainColumn .chatParticipantsContainer .chatParticipants,
+.ChatRow .mainColumn .chatParticipantsContainer .roomName,
+.ContactRow .contact .info .name,
+.chat .chatsContainer .chatRow .mainColumn .chatParticipantsContainer .chatParticipants,
+.chat .chatsContainer .chatRow .mainColumn .chatParticipantsContainer .roomName {
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font) !important;
+}
+.ChatRow .unreadCount, .chat .chatsContainer .chatRow .unreadCount {
+  background: var(--ag-blue-action) !important;
+  border-radius: 7px !important;
+}
+.ChatRow .mainColumn .chatParticipantsContainer .info .lastViewed,
+.chat .chatsContainer .chatRow .mainColumn .chatParticipantsContainer .info .lastViewed {
+  color: var(--ag-muted) !important;
+}
+.clickToCall, .clickToChat, .clickToVoicemail, .clickToAddContact,
+.ChatRow .mainColumn .chatParticipantsContainer .info .numberAndPresence .direct .number,
+.ContactRow .contact .info .bottomRow .number,
+.talkPanel .expandIcon { color: var(--ag-blue) !important; }
+.clickToCall:hover, .clickToChat:hover { color: var(--ag-blue-hi) !important; }
+.FavoriteStar.active::after { color: #db9c35 !important; }
+.filterBarContainer { background: #1b3042 !important; border: 1px solid var(--ag-border); }
+.filterBarContainer .filterBar.active,
+.filterBarContainer .filterBar.selected { background: var(--ag-surface) !important; color: var(--ag-blue) !important; }
+
+/* 08 / Directory/navigation panel, search, sections ----------------------- */
+.talkPanel { background: var(--ag-page) !important; color: var(--ag-text); }
+.talkPanel .navigation {
+  background: var(--ag-surface) !important;
+  border-bottom-color: var(--ag-border) !important;
+}
+.talkPanel .navigation .navItem {
+  color: var(--ag-muted) !important;
+  font-family: var(--ag-font) !important;
+  transition: color .16s ease, border-color .16s ease;
+}
+.talkPanel .navigation .navItem.active,
+.talkPanel .navigation .navItem:hover { color: var(--ag-blue) !important; }
+.talkPanel .navigation .navItem.active { border-bottom-color: var(--ag-cyan) !important; }
+.talkPanel .contentHeader { color: var(--ag-text) !important; font-family: var(--ag-font) !important; }
+.talkPanel .expandedRow { background: #1d3144 !important; color: var(--ag-muted) !important; }
+.searchBar .searchInput, .talkPanel .searchBar .searchInput,
+.searchContainer input, .TextInput,
+.FormInput input:not([type="checkbox"]),
+.preferences input:not([type="checkbox"]):not([type="radio"]),
+.manageExternalContacts .popup .inputField {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font) !important;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.searchBar .searchInput:focus, .talkPanel .searchBar .searchInput:focus,
+.searchContainer input:focus, .TextInput:focus,
+.FormInput input:focus,
+.preferences input:not([type="checkbox"]):focus,
+.manageExternalContacts .popup .inputField:focus {
+  border-color: var(--ag-cyan) !important;
+  box-shadow: var(--ag-ring) !important;
+  outline: none !important;
+}
+.searchBar .icon, .talkPanel .searchBar .icon { color: var(--ag-muted) !important; }
+
+/* 09 / Chat detail, composer, room creation ------------------------------- */
+.chatPanel, .chatWelcome, .chatWelcome.chatEnabled {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+}
+.chatPanel .header, .newRoom header {
+  background: linear-gradient(180deg, var(--ag-surface), #142536) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+}
+.chatPanel .header .participantInfo .chatParticipants,
+.chatPanel .header .participantInfo .roomInfo .roomName { color: var(--ag-text) !important; }
+.chatPanel .header .contactActions .chatHeaderIconContainer {
+  color: var(--ag-blue) !important;
+  border-radius: 11px !important;
+}
+.chatPanel .header .contactActions .chatHeaderIconContainer:hover { background: var(--ag-cyan-soft) !important; }
+.chatPanel .header .contactActions .chatHeaderIconContainer.disabled { opacity: .5; }
+.chatPanel .chatContent { background: #111e2c !important; }
+.chatPanel .chatContent .mainColumn .messagesContainer .chatMessageContainer .timestampContainer { border-bottom-color: var(--ag-border) !important; }
+.chatPanel .chatContent .mainColumn .messagesContainer .chatMessageContainer .timestampContainer .timestamp {
+  background: var(--ag-page) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 9px !important;
+  color: var(--ag-muted) !important;
+}
+.chatPanel .chatContent .mainColumn .messagesContainer .chatMessageContainer .messageRow .messageRowContainer .messageRowHeader .name {
+  color: var(--ag-text) !important;
+}
+.chatPanel .chatContent .mainColumn .messagesContainer .chatMessageContainer .messageRow .messageRowContainer .messageContainer.highlighted {
+  background: var(--ag-cyan-soft) !important;
+  border-radius: 9px !important;
+}
+.chatPanel .bottomInputContainer > .flexContainer {
+  background: var(--ag-surface) !important;
+  border-top: 1px solid var(--ag-border) !important;
+  box-shadow: 0 -4px 14px rgba(13, 44, 70, .035) !important;
+}
+.chatPanel .bottomInputContainer .chatMessageButtonContainer {
+  color: var(--ag-blue) !important;
+  border-radius: 10px !important;
+}
+.chatPanel .bottomInputContainer .chatMessageButtonContainer:hover { background: var(--ag-cyan-soft) !important; }
+.chatPanel .messageInput { color: var(--ag-text) !important; }
+.newChat .newChatForm, .newRoom .newRoomForm { background: var(--ag-surface) !important; border-color: var(--ag-border) !important; }
+.newChat .chatSearchResults { background: var(--ag-page) !important; }
+
+/* 10 / Queues, monitoring, tables, voicemail ------------------------------ */
+.queuePanel, .allQueuesPanel, .queueInfo, .myQueuesPane, .QueueTable,
+.talkPanel .shared-voicemail-container { color: var(--ag-text) !important; }
+.queueInfo .name { color: var(--ag-blue) !important; font-family: var(--ag-font) !important; }
+.queueInfo .queueStats, .allQueuesPanel .queueStats {
+  background: #203749 !important;
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius) !important;
+}
+.queueInfo .queueStats .boxes .box,
+.allQueuesPanel .queueStats .boxes .box {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border);
+  border-radius: 9px !important;
+}
+.queueInfo .queueStats .boxes .box.warning,
+.allQueuesPanel .queueStats .boxes .box.warning { border-color: #e3a84b !important; }
+.queueInfo .queueTabs .queueTab.selected { color: var(--ag-blue) !important; border-bottom-color: var(--ag-cyan) !important; }
+.QueueTable table td, .queueInfo .memberActivity table td,
+.myQueuesPane table td { border-color: var(--ag-border) !important; }
+.QueueTable thead, .myQueuesPane thead, .queueInfo .memberActivity thead {
+  color: var(--ag-muted) !important;
+  background: #20374b !important;
+}
+.QueueTable tbody tr:hover, .queueInfo .memberActivity tbody tr:hover,
+.myQueuesPane tbody tr:hover { background: #1a394c !important; }
+.agentPopup, .queueInfo .memberActivity .drop-down,
+.QueueTable tbody td .monitoringOptions {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border);
+  border-radius: 10px !important;
+  box-shadow: var(--ag-shadow) !important;
+}
+.talkPanel .shared-voicemail-group,
+.talkPanel .shared-voicemail-row { background: var(--ag-surface) !important; border-color: var(--ag-border) !important; border-radius: 10px !important; }
+.voicemail .transcriptToggle { color: var(--ag-blue) !important; }
+.talkPanel .sharedVoicemailPlayback { background: var(--ag-green-action) !important; }
+
+/* 11 / Preferences, dropdowns, forms, modal surfaces ---------------------- */
+.preferences, .login, .mfa_wrapper { background: var(--ag-page) !important; color: var(--ag-text) !important; }
+.preferences .preferences-header,
+.preferences .preferences-footer {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+}
+.preferences .preferences-header { box-shadow: 0 2px 10px rgba(15, 43, 67, .05); }
+.preferences .preferences-form { color: var(--ag-text) !important; }
+.preferences hr { background: var(--ag-border) !important; }
+.preferences .button,
+.changePasswordForm .button,
+.startMeet .buttons .button,
+.manageExternalContacts .popup .buttons .button,
+.deleteExtContact .popup .buttons .button,
+.appWrapper .contentContainer .updateAvailablePopup .buttons .button {
+  border-radius: 9px !important;
+  font-family: var(--ag-font) !important;
+  transition: background .15s ease, border-color .15s ease;
+}
+.preferences .button:hover, .changePasswordForm .button:hover { background: var(--ag-cyan-soft) !important; }
+.startMeet .buttons .button.go,
+.manageExternalContacts .popup .buttons .button.add:not(.disabled),
+.appWrapper .contentContainer .updateAvailablePopup .buttons .button.install {
+  background: var(--ag-blue-action) !important;
+  border-color: var(--ag-blue-action) !important;
+  color: white !important;
+}
+.selectBox {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+  border-radius: 10px !important;
+  color: var(--ag-text) !important;
+}
+.selectBox:focus { box-shadow: var(--ag-ring) !important; border-color: var(--ag-cyan) !important; }
+.selectBox .drawer {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  box-shadow: var(--ag-shadow) !important;
+  border-radius: 10px !important;
+}
+.selectBox .drawer .option:hover, .selectBox .drawer .option.hovered { background: var(--ag-cyan-soft) !important; }
+.startMeet, .prompt .confirm, .manageExternalContacts .popup,
+.deleteExtContact .popup, .appWrapper .contentContainer .updateSuccessPopup,
+.appWrapper .contentContainer .updateAvailablePopup,
+.newChat .popUpContainer, .basic-modal, .voicemail-basic-modal {
+  background: var(--ag-surface) !important;
+  color: var(--ag-text) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 40px rgba(7, 33, 53, .20) !important;
+}
+.Modal.dark, .prompt { background-color: rgba(7, 29, 48, .53) !important; }
+.startMeet .arrow-up { border-bottom-color: var(--ag-surface) !important; }
+.startMeet .text .mainText { color: var(--ag-text) !important; }
+.startMeet .text .moreInfo { color: var(--ag-blue) !important; }
+.login .loginForm, .mfa_wrapper .mfa_box {
+  background: var(--ag-surface) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ag-shadow) !important;
+}
+.mfa_wrapper .mfa_card_wrap { border-color: var(--ag-border) !important; box-shadow: var(--ag-shadow) !important; }
+
+/* 12 / Accessibility and state semantics ---------------------------------- */
+:where(button, [role="button"], input, textarea, select, a):focus-visible,
+.dialer .keypad .row .dialKey:focus-visible,
+.tab:focus-visible, .topNav .topNavButton:focus-visible {
+  outline: 2px solid var(--ag-cyan) !important;
+  outline-offset: 2px;
+}
+.Presence.available::before,
+.Presence.chat::before,
+.topNav .userInfo .status.available::before,
+.topNav .userInfo .status.chat::before { color: var(--ag-green-hi) !important; }
+.Presence.away::before, .topNav .userInfo .status.away::before { color: #d88a23 !important; }
+.Presence.dnd::before, .topNav .userInfo .status.dnd::before { color: var(--ag-red) !important; }
+.ChatRow .statusColumn .status.online,
+.chat .chatsContainer .chatRow .statusColumn .status.online {
+  background: var(--ag-green-hi) !important;
+  border-color: var(--ag-green-hi) !important;
+}
+/* Smaller Sangoma windows use some independently loaded selectors; these
+   rules only apply where those elements actually exist. */
+@media (max-width: 700px) {
+  .topNav .topNavButton { margin-right: 4px !important; padding: 7px 8px !important; }
+  .topNav .userInfo .info { font-size: 12px !important; }
+  .talkPanel .navigation .navItem { margin: 0 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialer .keypad .row .dialKey,
+  .topNav .topNavButton,
+  .sidebar .navButton .icon,
+  .preferences .button { transition: none !important; }
+  .dialer .keypad .row .dialKey:hover { transform: none !important; }
+}
+
+/* ============================================================================
+   V2 / TALK + CHAT NAVIGATION AND CONTACT DIRECTORY
+   The rules below intentionally target Sangoma Phone 4.2.0's captured classes.
+   No markup changes, icon replacements or changes to call actions are needed.
+   ============================================================================ */
+
+/* 13 / Unified top-level Talk + Chat tabs --------------------------------- */
+.topNav {
+  border-bottom: 1px solid rgba(91, 207, 224, .42) !important;
+  box-shadow: 0 3px 16px rgba(3, 26, 44, .17) !important;
+}
+.topNav .tabs { align-items: center; gap: 3px; min-width: 0; }
+.topNav .topNavButton {
+  height: 33px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-right: 3px !important;
+  padding: 6px 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  font: 750 11px/18px var(--ag-font) !important;
+  letter-spacing: .065em !important;
+  color: #c9e0ed !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease !important;
+}
+.topNav .topNavButton.talk,
+.topNav .topNavButton.chat {
+  background: rgba(2, 30, 54, .26) !important;
+  border-color: rgba(182, 223, 240, .17) !important;
+}
+.topNav .topNavButton.talk:hover:not(.active),
+.topNav .topNavButton.chat:hover:not(.active) {
+  background: rgba(222, 246, 251, .15) !important;
+  color: #fff !important;
+}
+.topNav .topNavButton.talk.active,
+.topNav .topNavButton.chat.active {
+  background: #224c63 !important;
+  color: var(--ag-text) !important;
+  border-color: #224c63 !important;
+  box-shadow: 0 3px 8px rgba(3, 22, 38, .17), inset 0 -3px 0 var(--ag-cyan) !important;
+}
+.topNav .topNavButton.queue:hover:not(.active) {
+  background: rgba(222, 246, 251, .12) !important;
+  color: white !important;
+}
+.topNav .topNavButton.queue.active {
+  background: #224c63 !important;
+  color: var(--ag-text) !important;
+  box-shadow: inset 0 -3px 0 var(--ag-cyan) !important;
+}
+.topNav .topNavButton::before { margin-right: 3px !important; font-size: 17px !important; }
+.topNav .topNavButton.queue::before { font-size: 19px !important; }
+.topNav .topNavButton .notification.active {
+  right: -4px !important;
+  top: -4px;
+  border: 4px solid var(--ag-cyan) !important;
+  background: var(--ag-navy-deep) !important;
+  outline: 2px solid var(--ag-navy) !important;
+}
+
+/* 14 / Secondary Talk navigation and narrow app tab strip ---------------- */
+.talkPanel .navigation {
+  display: flex !important;
+  gap: 4px !important;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 7px 14px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #192c3e !important;
+  box-shadow: inset 0 -1px 0 var(--ag-border);
+  scrollbar-width: thin;
+}
+.talkPanel .navigation .navItem,
+.talkPanel .navigation .navItem.contacts,
+.talkPanel .navigation .navItem.callActivity,
+.talkPanel .navigation .navItem.conference,
+.talkPanel .navigation .navItem.sharedVoicemail,
+.talkPanel .navigation .navItem.myQueues {
+  width: auto !important;
+  min-width: max-content;
+  height: 36px !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #abc1d3 !important;
+  font: 750 11px/1.2 var(--ag-font) !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+.talkPanel .navigation .navItem::before { font-size: 16px !important; margin-right: 7px !important; }
+.talkPanel .navigation .navItem:hover:not(.active) {
+  color: var(--ag-blue) !important;
+  background: #203e53 !important;
+}
+.talkPanel .navigation .navItem.active {
+  color: var(--ag-text) !important;
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+  box-shadow: 0 2px 7px rgba(12, 51, 76, .10), inset 0 -2px 0 var(--ag-cyan) !important;
+}
+.talkPanel .navigation .navItem:focus-visible,
+.topNav .topNavButton:focus-visible,
+.sidebar .navButton:focus-visible { outline: 2px solid var(--ag-cyan) !important; outline-offset: 2px; }
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs {
+  background: #102d49 !important;
+  border-bottom: 1px solid rgba(55,195,206,.36) !important;
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs .tab {
+  border: 1px solid transparent;
+  border-radius: 10px !important;
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs .tab:not(.disabled):hover {
+  background: #244f6e !important;
+  border-color: rgba(182,223,240,.13) !important;
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs .tab:not(.disabled).selected {
+  background: #234b62 !important;
+  border-color: #386b81 !important;
+  box-shadow: inset 0 -3px 0 var(--ag-cyan) !important;
+}
+.appWrapper .contentContainer .app .tabHeaderContainer .tabs .tab:not(.disabled).selected::after { color: var(--ag-text) !important; }
+
+/* 15 / Sidebar Talk + Chat state markers ---------------------------------- */
+.sidebar { box-shadow: inset -1px 0 0 rgba(255,255,255,.035); }
+.sidebar .mainNav { gap: 15px !important; }
+.sidebar .navButton { height: 57px !important; min-width: 48px; }
+.sidebar .navButton .icon {
+  position: relative;
+  width: 39px !important;
+  height: 39px !important;
+  border: 1px solid transparent;
+  border-radius: 12px !important;
+}
+.sidebar .navButton:hover .icon { border-color: rgba(103, 204, 220, .17); }
+.sidebar .navButton .icon.active {
+  background: linear-gradient(145deg, #1785b4, #0b537e) !important;
+  border-color: rgba(105, 213, 226, .51) !important;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .20) !important;
+}
+.sidebar .navButton .icon.active::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -10px;
+  width: 3px;
+  height: 19px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ag-cyan);
+  box-shadow: 0 0 9px rgba(55,195,206,.40);
+}
+.sidebar .navButton .label {
+  font: 750 10px/1.15 var(--ag-font) !important;
+  letter-spacing: .025em !important;
+}
+.sidebar .navButton .label.active { color: #b2f3f9 !important; }
+.sidebar .navButton .icon .notification.active {
+  outline-color: var(--ag-navy-deep) !important;
+  border-color: var(--ag-cyan) !important;
+}
+
+/* 16 / Contacts: directory toolbar and search ----------------------------- */
+.talkPanel .searchBar {
+  align-items: center;
+  padding: 19px 22px 12px !important;
+  background: var(--ag-page) !important;
+}
+.talkPanel .searchBar .searchInput {
+  min-width: 0;
+  height: 46px !important;
+  padding-left: 45px !important;
+  border-radius: 12px !important;
+  border-color: #3a566b !important;
+  background: var(--ag-surface) !important;
+  box-shadow: 0 3px 12px rgba(17,56,83,.035);
+}
+.talkPanel .searchBar .icon.search { top: 31px !important; left: 38px !important; color: #9fbcd2 !important; }
+.talkPanel .searchBar .icon.clear { top: 31px !important; right: 44px !important; }
+.talkPanel .searchBar .icon.clear.extContactEnabled { right: 118px !important; }
+.talkPanel .searchBar .clickToAddContact {
+  flex: 0 0 46px;
+  height: 46px;
+  margin-left: 10px !important;
+  border: 1px solid #427789 !important;
+  border-radius: 12px !important;
+  background: #1b394d !important;
+  color: var(--ag-blue) !important;
+}
+.talkPanel .searchBar .clickToAddContact:hover { background: #284e64 !important; }
+.talkPanel .contentHeader {
+  display: flex !important;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: 7px !important;
+  padding: 8px 23px !important;
+  font: 800 11px/1.3 var(--ag-font) !important;
+  letter-spacing: .105em !important;
+  color: #bed4e5 !important;
+}
+.talkPanel .contentHeader .header .sortSelect,
+.talkPanel .contentHeader .selectBoxTitle,
+.talkPanel .contentHeader .selectBox .selected .text { color: var(--ag-blue) !important; }
+/* The View and Sort dropdowns: the app sizes their box for a 40px form field and nudges the arrow up,
+   so in this compact header the label sat high and the arrow ran into the right edge. One even pill:
+   label centred, arrow inside with room to spare. */
+.talkPanel .contentHeader .selectBox { align-self: center; height: auto !important; min-height: 0 !important; }
+.talkPanel .contentHeader .selectBox .selected {
+  height: 30px !important;
+  padding: 0 10px 0 12px !important;
+  gap: 7px;
+  align-items: center !important;
+}
+.talkPanel .contentHeader .selectBox .selected .text {
+  height: auto !important;
+  line-height: 30px !important;
+}
+.talkPanel .contentHeader .selectBox .selected .arrow {
+  flex: none;
+  display: flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.talkPanel .contentHeader .selectBox .selected .arrow::after { margin: 0 !important; }
+.talkPanel .contentHeader .header .sortSelect .text:after { margin-left: 6px !important; vertical-align: middle; }
+.talkPanel .contentHeader .header .sortSelect .options,
+.talkPanel .contentHeader .selectBox .drawer {
+  z-index: 1000;
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px rgba(8,39,65,.15) !important;
+}
+.talkPanel .contentHeader .header .sortSelect .options .option:hover,
+.talkPanel .contentHeader .selectBox .drawer .option.hovered { background: #233c50 !important; }
+
+/* 17 / Contact and favorite cards — fluid columns, preserved expansion ---- */
+.talkPanel .contactsContent .contacts,
+.talkPanel .contactsContent .favorites {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 282px), 1fr)) !important;
+  align-content: start;
+  align-items: start;
+  gap: 13px !important;
+  padding: 4px 22px 26px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+.talkPanel .contactsContent .contacts .contactRow,
+.talkPanel .contactsContent .favorites .favoriteRow {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0 !important;
+  position: relative;
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 12px rgba(12, 49, 75, .045);
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.talkPanel .contactsContent .contacts .contactRow:hover,
+.talkPanel .contactsContent .favorites .favoriteRow:hover {
+  background: #1c3348 !important;
+  border-color: #528aa0 !important;
+  box-shadow: 0 7px 20px rgba(12, 56, 83, .12) !important;
+  transform: translateY(-1px);
+}
+.talkPanel .contactsContent .contacts .contactRow::before,
+.talkPanel .contactsContent .favorites .favoriteRow::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #304d61;
+}
+.talkPanel .contactsContent .contacts .contactRow:hover::before,
+.talkPanel .contactsContent .favorites .favoriteRow:hover::before { background: var(--ag-cyan); }
+.talkPanel .contactsContent .contacts .contactRow .mainRow {
+  box-sizing: border-box;
+  height: 76px !important;
+  min-width: 0;
+  padding: 13px 43px 13px 15px !important;
+  align-items: center;
+}
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 13px !important;
+  padding-top: 0 !important;
+  gap: 4px;
+}
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info .name,
+.talkPanel .contactsContent .favorites .favoriteRow .info .name {
+  display: block;
+  max-width: 100%;
+  color: var(--ag-text) !important;
+  font: 700 14px/1.45 var(--ag-font) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info .actions,
+.talkPanel .contactsContent .favorites .favoriteRow .info .actions {
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1.4 var(--ag-font) !important;
+  color: var(--ag-muted) !important;
+}
+.talkPanel .contactsContent .contacts .userAvatar,
+.talkPanel .contactsContent .favorites .userAvatar {
+  width: 43px !important;
+  height: 43px !important;
+  flex: 0 0 43px;
+  border-radius: 14px !important;
+  border: 1px solid var(--ag-border);
+  font-size: 15px !important;
+}
+.talkPanel .contactsContent .contacts .contactRow .expandIcon {
+  top: 24px !important;
+  right: 13px !important;
+  border-color: #3a566d !important;
+  background: #203547 !important;
+  border-radius: 9px !important;
+  font-size: 20px !important;
+}
+.talkPanel .contactsContent .contacts .contactRow .expandIcon:hover { background: #22465a !important; }
+.talkPanel .contactsContent .contacts .contactRow .expandedRow {
+  border-top: 1px solid var(--ag-border);
+  background: #182d40 !important;
+  padding: 12px 16px 13px 72px !important;
+  border-radius: 0 0 14px 14px;
+  color: #acc6da !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .flexWrapper {
+  box-sizing: border-box;
+  height: 76px !important;
+  padding: 15px !important;
+  align-items: center;
+}
+.talkPanel .contactsContent .favorites .favoriteRow.collapsed { height: 76px !important; }
+.talkPanel .contactsContent .favorites .favoriteRow .info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 13px !important;
+  padding-top: 0 !important;
+  gap: 4px;
+}
+/* A favourite's line state (green = on the phone, pulsing = ringing). The app draws it as a separate 4px
+   strip, which sat beside the card's rounded edge as a loose green pill. Instead the card's own accent
+   bar (::before) takes the colour, and the strip is hidden. */
+.talkPanel .contactsContent .favorites .favoriteRow .lineState { display: none !important; }
+.talkPanel .contactsContent .favorites .favoriteRow:has(.lineState.onThePhone)::before,
+.talkPanel .contactsContent .favorites .favoriteRow:has(.lineState.calling)::before,
+.talkPanel .contactsContent .favorites .favoriteRow:has(.lineState.onHold)::before,
+.talkPanel .contactsContent .favorites .favoriteRow:has(.lineState.ringing)::before {
+  background: var(--ag-green-hi) !important;
+  width: 4px;
+}
+.talkPanel .contactsContent .favorites .favoriteRow:has(.lineState.ringing)::before { animation: pulse 1s infinite; }
+.talkPanel .contactsContent .favorites .favoriteRow .info .actions .presence .status {
+  color: var(--ag-muted) !important;
+  font: 500 12px/1.4 var(--ag-font) !important;
+}
+.talkPanel .contactsContent .noContent {
+  padding: 45px 20px !important;
+  border: 1px dashed #45647b;
+  border-radius: 15px;
+  background: var(--ag-surface);
+}
+
+/* 18 / Compact contacts in Talk side-pane and Chat conversation index ------ */
+.ContactRow .contact {
+  box-sizing: border-box;
+  margin: 4px 8px !important;
+  padding: 13px 12px !important;
+  min-width: 0;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent;
+  transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.ContactRow .contact:hover {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+  box-shadow: 0 3px 11px rgba(12,52,78,.055);
+}
+.ContactRow .contact .info { min-width: 0; }
+.ContactRow .contact .info .name {
+  color: var(--ag-text) !important;
+  font: 700 13px/1.45 var(--ag-font) !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ContactRow .contact .info .bottomRow .number { color: var(--ag-blue) !important; }
+.ChatRow, .chat .chatsContainer .chatRow {
+  box-sizing: border-box;
+  width: auto !important;
+  max-width: none;
+  margin: 5px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent;
+  overflow: visible;
+}
+.ChatRow:hover:not(.selected), .chat .chatsContainer .chatRow:hover:not(.selected) {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+}
+.ChatRow.selected, .ChatRow.highlighted,
+.chat .chatsContainer .chatRow.selected,
+.chat .chatsContainer .chatRow.highlighted {
+  background: #1c394c !important;
+  border-color: #3e7186 !important;
+  box-shadow: inset 3px 0 0 var(--ag-cyan) !important;
+}
+.ChatRow .mainColumn .chatParticipantsContainer .chatParticipants,
+.ChatRow .mainColumn .chatParticipantsContainer .roomName,
+.chat .chatsContainer .chatRow .mainColumn .chatParticipantsContainer .chatParticipants,
+.chat .chatsContainer .chatRow .mainColumn .chatParticipantsContainer .roomName {
+  font-weight: 650 !important;
+}
+
+/* Safe narrow layouts: a single contact column and scrollable navigation. */
+@media (max-width: 940px) {
+  .talkPanel .contactsContent .contacts,
+  .talkPanel .contactsContent .favorites { grid-template-columns: minmax(0,1fr) !important; padding: 4px 14px 20px !important; }
+  .talkPanel .searchBar { padding: 15px 14px 10px !important; }
+  .talkPanel .searchBar .icon.search { left: 29px !important; top: 27px !important; }
+  .talkPanel .searchBar .icon.clear { right: 34px !important; top: 27px !important; }
+  .talkPanel .contentHeader { padding-left: 15px !important; padding-right: 15px !important; }
+}
+@media (max-width: 620px) {
+  .topNav .topNavButton { padding: 6px 8px !important; margin-right: 1px !important; }
+  .topNav .topNavButton::before { margin-right: 1px !important; }
+  .talkPanel .navigation { padding: 7px 9px !important; }
+  .talkPanel .navigation .navItem { padding: 0 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talkPanel .contactsContent .contacts .contactRow,
+  .talkPanel .contactsContent .favorites .favoriteRow,
+  .topNav .topNavButton { transition: none !important; }
+  .talkPanel .contactsContent .contacts .contactRow:hover,
+  .talkPanel .contactsContent .favorites .favoriteRow:hover { transform: none !important; }
+}
+/* ==========================================================================
+   V3 / Contact directory clarity and internal-extension grouping
+   Append-only refinements over V2. Included in the complete V3 file.
+
+   Sangoma does not expose a semantic "internal extension" class in the
+   captured CSS. Presence data is the available structural signal. Rows with
+   .info .actions .presence are placed under INTERNAL EXTENSIONS; other rows
+   appear under OTHER CONTACTS. This is a visual arrangement only and should
+   be verified against live directory records before trusting it as a
+   definitive internal/external classification.
+   ========================================================================== */
+
+/* Contacts should breathe at desktop widths: 3 meaningful cards, not 5
+   truncated ones. Auto-fit gracefully reduces to 2 or 1 columns. */
+.talkPanel .contactsContent .contacts,
+.talkPanel .contactsContent .favorites {
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+  gap: 14px !important;
+  align-items: start !important;
+  align-content: start !important;
+  padding: 8px 21px 34px !important;
+}
+
+/* Allow the phone number, call/chat controls, and longer names to remain
+   visible. Previously hard-coded 76px favorite rows clipped phone numbers. */
+.talkPanel .contactsContent .favorites .favoriteRow,
+.talkPanel .contactsContent .favorites .favoriteRow.collapsed,
+.talkPanel .contactsContent .contacts .contactRow {
+  height: auto !important;
+  min-height: 94px !important;
+  overflow: visible !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .flexWrapper,
+.talkPanel .contactsContent .contacts .contactRow .mainRow {
+  box-sizing: border-box;
+  min-height: 94px !important;
+  height: auto !important;
+  padding: 15px 18px !important;
+  align-items: center !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .info,
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info {
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  margin-left: 13px !important;
+  gap: 6px !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .info .name,
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info .name {
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  font: 700 14px/1.34 var(--ag-font) !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .info .actions,
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info .actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  column-gap: 9px !important;
+  row-gap: 5px !important;
+  min-height: 18px;
+  min-width: 0;
+  overflow: visible !important;
+  color: var(--ag-muted) !important;
+  font-size: 12px !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .info .actions .clickToCall,
+.talkPanel .contactsContent .contacts .contactRow .mainRow .info .actions .clickToCall {
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  color: var(--ag-blue) !important;
+  font-size: 12px !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .info .actions .presence {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .userAvatar,
+.talkPanel .contactsContent .contacts .contactRow .userAvatar {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow .lineState {
+  z-index: 1;
+}
+.talkPanel .contactsContent .contacts .contactRow .expandIcon {
+  right: 11px !important;
+  top: 14px !important;
+}
+.talkPanel .contactsContent .contacts .contactRow .mainRow {
+  padding-right: 44px !important;
+}
+.talkPanel .contactsContent .favorites .favoriteRow:focus-within,
+.talkPanel .contactsContent .contacts .contactRow:focus-within {
+  border-color: var(--ag-cyan) !important;
+  box-shadow: var(--ag-ring) !important;
+}
+
+/* CSS Grid recognizes order, including ::before and ::after as grid items.
+   This groups existing rows without reparenting React DOM nodes or changing
+   any call actions or tab callbacks. Chromium/Electron supports :has(). */
+@supports selector(.example:has(.presence)) {
+  .talkPanel .contactsContent .favorites::before,
+  .talkPanel .contactsContent .contacts:has(.contactRow .presence)::before {
+    content: "INTERNAL EXTENSIONS";
+    order: 0;
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 38px;
+    margin: 0 0 -1px;
+    padding: 9px 15px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #1c3d50 0%, #172e40 65%, rgba(23,46,64,0) 100%);
+    border-left: 4px solid var(--ag-cyan);
+    border-radius: 7px;
+    color: #9adff1;
+    font: 800 12px/1.4 var(--ag-font);
+    letter-spacing: .115em;
+  }
+  .talkPanel .contactsContent .favorites::after,
+  .talkPanel .contactsContent .contacts:has(.contactRow .presence)::after {
+    content: "OTHER CONTACTS";
+    order: 2;
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 38px;
+    margin: 8px 0 -1px;
+    padding: 9px 15px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #24394d 0%, #172b3d 65%, rgba(23,43,61,0) 100%);
+    border-left: 4px solid #5d7d95;
+    border-radius: 7px;
+    color: #bad1e2;
+    font: 800 12px/1.4 var(--ag-font);
+    letter-spacing: .115em;
+  }
+  .talkPanel .contactsContent .favorites > .favoriteRow:has(.info .actions .presence),
+  .talkPanel .contactsContent .contacts > .contactRow:has(.info .actions .presence) {
+    order: 1;
+  }
+  .talkPanel .contactsContent .favorites > .favoriteRow:not(:has(.info .actions .presence)),
+  .talkPanel .contactsContent .contacts > .contactRow:not(:has(.info .actions .presence)) {
+    order: 3;
+  }
+  .talkPanel .contactsContent .favorites > .favoriteRow:has(.info .actions .presence)::before,
+  .talkPanel .contactsContent .contacts > .contactRow:has(.info .actions .presence)::before {
+    background: #56baca !important;
+  }
+  .talkPanel .contactsContent .favorites > .favoriteRow:has(.info .actions .presence) {
+    border-color: #386175 !important;
+    background: #1a3042 !important;
+  }
+  /* When none of the rendered favorites has presence information, show the
+     ordinary list instead of an empty "internal" section. */
+  .talkPanel .contactsContent .favorites:not(:has(.favoriteRow .presence))::before {
+    display: none !important;
+  }
+  /* The general Contacts list uses the split only when those rows actually
+     expose the same .presence marker; otherwise it remains an ordinary grid. */
+  .talkPanel .contactsContent .contacts:not(:has(.contactRow .presence)) > .contactRow {
+    order: 0;
+  }
+}
+
+@media screen and (max-width: 940px) {
+  .talkPanel .contactsContent .contacts,
+  .talkPanel .contactsContent .favorites {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 7px 14px 24px !important;
+  }
+  .talkPanel .contactsContent .favorites .favoriteRow .flexWrapper,
+  .talkPanel .contactsContent .contacts .contactRow .mainRow {
+    padding: 13px 14px !important;
+  }
+  .talkPanel .contactsContent .contacts .contactRow .mainRow {padding-right: 43px !important;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talkPanel .contactsContent .favorites .favoriteRow,
+  .talkPanel .contactsContent .contacts .contactRow { transition: none !important; }
+}
+
+/* Darken upstream form and message styles that set their own light colors. */
+.login .loginForm .field input,
+.form-input,
+.chatPanel .bottomInputContainer .messageInput,
+.preferences input:not([type="checkbox"]):not([type="radio"]),
+.preferences textarea {
+  background: var(--ag-page) !important;
+  color: var(--ag-text) !important;
+  border-color: var(--ag-border) !important;
+}
+.login .loginForm .field .fieldName,
+.login .loginForm .field .fieldDescription,
+.mfa_wrapper .mfa_header,
+.mfa_wrapper .mfa_option_text,
+.selectBox .selected .text,
+.selectBox .drawer .option:not(.disabled),
+.chatPanel .chatContent .messageText,
+.chatPanel .chatContent .messageText p {
+  color: var(--ag-text) !important;
+}
+.login .loginForm .field input::placeholder,
+.form-input::placeholder,
+.chatPanel .bottomInputContainer .messageInput::placeholder {
+  color: var(--ag-muted) !important;
+}
+.login .loginForm .passwordLink,
+.chatPanel .chatContent .messageText a {
+  color: var(--ag-blue) !important;
+}
+.mfa_wrapper .mfa_card_wrap { background: var(--ag-muted-bg) !important; }
+.selectBox .drawer .option.disabled { color: var(--ag-muted) !important; opacity: .55; }
+
+/* Call history and contact actions use explicit foregrounds in the app. */
+.callLog { background-color: var(--ag-page) !important; }
+.callLog .entryRow .caller .name { color: var(--ag-text) !important; }
+.callLog .entryRow .caller .name:hover::after {
+  color: var(--ag-text) !important;
+  background-color: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+}
+.callLog .entryRow .caller .callOptions .number,
+.callLog .entryRow .typeColumn .type {
+  color: var(--ag-blue) !important;
+}
+.callLog .entryRow .typeColumn .type.missed::before { color: var(--ag-red) !important; }
+.callLog .entryRow .data,
+.callLog .entryRow .data .date,
+.callLog .noCalls .text,
+.callLog .filterBarContainer .filterBar { color: var(--ag-muted) !important; }
+.callLog .filterBarContainer .filterBar { border-color: var(--ag-border) !important; }
+.callLog .filterBarContainer .filterBar:not(.selected):hover {
+  color: var(--ag-text) !important;
+  background: var(--ag-cyan-soft) !important;
+}
+.callLog .filterBarContainer .filterBar.selected {
+  color: var(--ag-blue-hi) !important;
+  border-color: var(--ag-cyan) !important;
+}
+.clickToChat .chatIcon,
+.clickToVoicemail .voicemailIcon { color: var(--ag-blue) !important; }
+.clickToChat .chatIcon:hover,
+.clickToVoicemail .voicemailIcon:hover { color: var(--ag-blue-hi) !important; }
+.clickToVoicemail .voicemailIcon.transfer { color: #eeb5ff !important; }
+
+/* ---- Fixes 2026-11-24 ---------------------------------------------------------------------------- */
+/* Preferences: .form-input is the wrapper of each setting (label, control, description), not an input,
+   so the dark input background above drew a darker band behind every setting. Wrappers stay clear;
+   fields inside keep their own background. Descriptions were dark grey on dark. */
+.preferences .preferences-form section .form-input:not(input):not(textarea) { background: transparent !important; }
+.preferences .preferences-form section .form-input .information,
+.preferences .preferences-description { color: var(--ag-muted) !important; }
+/* Status menu: its Settings / Logout rows kept the app's light grey, with Logout nearly invisible. */
+.topNav .userInfo .status-dropdown .row.action {
+  background: #13263a !important;
+  color: var(--ag-text) !important;
+  border-top: 1px solid var(--ag-border);
+}
+.topNav .userInfo .status-dropdown .row.action:hover { background: #1c3348 !important; }
+.topNav .userInfo .status-dropdown .row.action,
+.topNav .userInfo .status-dropdown .row.action * { color: var(--ag-text) !important; }
+.topNav .userInfo .status-dropdown .row.action .settings,
+.topNav .userInfo .status-dropdown .row.action .settings::before { color: var(--ag-blue) !important; }
+/* Add-contact dialogs (the + beside Search Contacts): the app's text colours were made for a white
+   popup. Message text was near-black on dark (looked empty), outline buttons were dark blue, contact
+   rows had light grey frames, and the Favorite label was dark. */
+.manageExternalContacts .popup.addOrCreate .text,
+.manageExternalContacts .popup.chooseContact,
+.manageExternalContacts .popup.createNew,
+.manageExternalContacts .popup .header .titleText,
+.manageExternalContacts .popup.createNew .addFavoriteOption .text { color: var(--ag-text) !important; }
+.manageExternalContacts .popup .header .closeModal { color: var(--ag-muted) !important; }
+.manageExternalContacts .popup .buttons .button:not(.add),
+.manageExternalContacts .popup.addOrCreate .buttons .button:not(.disabled) {
+  color: var(--ag-blue) !important;
+  border-color: #3f6884 !important;
+  background: transparent !important;
+}
+.manageExternalContacts .popup .buttons .button:not(.add):hover,
+.manageExternalContacts .popup.addOrCreate .buttons .button:not(.disabled):hover { background: #1c3348 !important; }
+.manageExternalContacts .popup .buttons .button.add.disabled,
+.manageExternalContacts .popup.addOrCreate .buttons .button.disabled {
+  background: #22384b !important;
+  color: var(--ag-muted) !important;
+  border: 1px solid #2d465b !important;
+}
+.manageExternalContacts .popup.chooseContact .row {
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 10px !important;
+  background: var(--ag-surface) !important;
+}
+.manageExternalContacts .popup.chooseContact .row:hover { background: #1c3348 !important; }
+.manageExternalContacts .popup.chooseContact .row.selected { border-color: var(--ag-cyan) !important; background: #1d3d52 !important; }
+.manageExternalContacts .popup.chooseContact .row .number,
+.manageExternalContacts .popup.createNew .paginator .more,
+.manageExternalContacts .popup.createNew .labelAndPhoneInput .removeNumber::before { color: var(--ag-blue) !important; }
+.manageExternalContacts .popup.chooseContact .searchBar .searchInput,
+.manageExternalContacts .popup.createNew .inputField {
+  background: var(--ag-page) !important;
+  color: var(--ag-text) !important;
+  border-color: var(--ag-border) !important;
+}
+.manageExternalContacts .popup.createNew .inputField.number.notNew { background: #22384b !important; }
+/* Add to Existing Contact: the magnifier sat at the top of the search field. */
+.manageExternalContacts .popup.chooseContact .searchBar .icon.search {
+  top: 50% !important;
+  transform: translateY(-50%);
+  line-height: 1 !important;
+  display: flex;
+  align-items: center;
+}
+.manageExternalContacts .popup.chooseContact .searchBar .icon.clear { top: 50% !important; transform: translateY(-50%); line-height: 1 !important; }
+/* Create New External Contact: the add-number button floated past the right edge of the form and the
+   Default radio sat off the fields' centre line. */
+.manageExternalContacts .popup.createNew .paginator { width: 446px; max-width: 100%; align-items: center; }
+.manageExternalContacts .popup.createNew .button.addNumber { width: 22px !important; height: 22px !important; border-radius: 11px !important; line-height: 23px !important; background: var(--ag-blue-action) !important; }
+.manageExternalContacts .popup.createNew .labelAndPhoneInput .useAsDefault .radioButton { margin-top: 11px; }
+.manageExternalContacts .popup.createNew .labelAndPhoneInput .useAsDefault .headerText { padding-bottom: 8px !important; }

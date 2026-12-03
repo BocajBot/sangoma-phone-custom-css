@@ -1,0 +1,11 @@
+{
+  "id": "custom-css",
+  "name": "Custom CSS",
+  "version": "1.0.0",
+  "description": "Restyle the app with your own CSS: a live-preview editor, ready-made themes, a commented template and the app's default CSS to look things up in.",
+  "main": "main.js",
+  "actions": [
+    { "id": "open", "label": "Custom CSS…" },
+    { "id": "reset", "label": "Reset look to default" }
+  ]
+}
