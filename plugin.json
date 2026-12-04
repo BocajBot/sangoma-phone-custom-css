@@ -1,7 +1,7 @@
 {
   "id": "custom-css",
   "name": "Custom CSS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Restyle the app: a visual editor to move, size, recolour, hide, replace and add parts of it, and a live-preview CSS editor with themes.",
   "main": "main.js",
   "actions": [

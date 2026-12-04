@@ -21,7 +21,9 @@
 
   // ---- selectors ------------------------------------------------------------------------------------
   const STATE = /^(active|hover|focus|focused|selected|open|opened|disabled|checked|show|shown|hidden|visible|expanded|collapsed|dimmed|pluginNav)$/i;
-  const stableClass = c => /^[a-zA-Z][\w-]*$/.test(c) && !STATE.test(c) && !/\d{3,}|[0-9a-f]{6,}/i.test(c) && !/^(css|sc|jsx)-/.test(c);
+  // Also classes that name a state as a suffix or prefix (panelExpanded, menuOpen, is-active): they come and go.
+  const STATE_PART = /(Active|Hover|Focus(ed)?|Selected|Open(ed)?|Disabled|Checked|Shown|Hidden|Visible|Expanded|Collapsed|Dimmed)$|^(is|has)[-A-Z]/;
+  const stableClass = c => /^[a-zA-Z][\w-]*$/.test(c) && !STATE.test(c) && !STATE_PART.test(c) && !/\d{3,}|[0-9a-f]{6,}/i.test(c) && !/^(css|sc|jsx)-/.test(c);
   const cssId = s => /^[a-zA-Z][\w-]*$/.test(s);
   const unique = (s, el) => { try { const all = document.querySelectorAll(s); return all.length === 1 && all[0] === el; } catch { return false; } };
   function part(e) {
@@ -329,7 +331,7 @@ ${copy.outerHTML}
     }
     if (sel && sel.type === 'added') {
       const ta = $('text');
-      if (ta) ta.oninput = () => { addedOf(sel.id).text = ta.value; styleEl.textContent = toCss(design); window.__ccssRuntime.set(design); send('dirty', { value: dirty() }); };
+      if (ta) ta.oninput = () => { addedOf(sel.id).text = ta.value; styleEl.textContent = toCss(design); window.__ccssRuntime.set(design); send('dirty', { value: dirty() }); $('save').disabled = !dirty(); };
       if (ta) ta.onfocus = () => { undo.push(JSON.stringify(design)); };
       on('delete', () => removeAdded(sel.id));
     }
@@ -353,7 +355,7 @@ ${copy.outerHTML}
     }
     for (const inp of root.querySelectorAll('[data-color]')) {
       inp.onfocus = () => { inp._before = JSON.stringify(design); };
-      inp.oninput = () => { target()[inp.dataset.color] = inp.value; styleEl.textContent = toCss(design); window.__ccssRuntime.set(design); };
+      inp.oninput = () => { target()[inp.dataset.color] = inp.value; styleEl.textContent = toCss(design); window.__ccssRuntime.set(design); $('save').disabled = !dirty(); };
       inp.onchange = () => { undo.push(inp._before || JSON.stringify(design)); target()[inp.dataset.color] = inp.value; apply(); };
     }
     for (const b of root.querySelectorAll('[data-uncolor]')) b.onclick = () => change(() => { delete target()[b.dataset.uncolor]; });
